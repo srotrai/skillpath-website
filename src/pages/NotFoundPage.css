@@ -1,0 +1,148 @@
+.not-found-page {
+  position: relative;
+  min-height: calc(100vh - 80px - 340px); /* Fill space between header and footer */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6rem 0;
+  overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  .not-found-page {
+    padding: 4rem 0;
+  }
+}
+
+.nf-orb-1 {
+  top: 20%;
+  left: 20%;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, rgba(99, 102, 241, 0) 70%);
+}
+
+.nf-orb-2 {
+  bottom: 20%;
+  right: 20%;
+  background: radial-gradient(circle, rgba(6, 182, 212, 0.15) 0%, rgba(6, 182, 212, 0) 70%);
+}
+
+.nf-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2rem;
+  max-width: 540px !important;
+}
+
+.nf-visual {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.compass-lost-wrapper {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: -2rem;
+  z-index: 2;
+}
+
+.compass-lost-icon {
+  color: var(--color-primary);
+  filter: drop-shadow(0 0 15px rgba(99, 102, 241, 0.4));
+  animation: float 4s ease-in-out infinite, spinSlow 20s linear infinite;
+}
+
+/* Expanding Radar Waves */
+.radar-wave {
+  position: absolute;
+  border: 2px solid rgba(99, 102, 241, 0.2);
+  border-radius: 50%;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.wave-1 {
+  animation: radarPulse 3s cubic-bezier(0.1, 0.8, 0.3, 1) infinite;
+}
+
+.wave-2 {
+  animation: radarPulse 3s cubic-bezier(0.1, 0.8, 0.3, 1) infinite;
+  animation-delay: 1.5s;
+}
+
+.nf-code {
+  font-size: 8rem;
+  font-weight: 800;
+  line-height: 1;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.08) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-top: -1rem;
+  user-select: none;
+}
+
+.nf-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  z-index: 3;
+}
+
+.nf-content h2 {
+  font-size: 2.25rem;
+  font-weight: 700;
+}
+
+.nf-content p {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.btn-nf {
+  margin-top: 1rem;
+  padding: 0.875rem 1.75rem;
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes radarPulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
